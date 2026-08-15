@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "AG-006 Collections & Dunning Execution Agent",
+    "description": "RevGuard AG-006 API — deterministic dunning-stage/risk-score engine + guardrailed Groq dunning-message narration. Base URL defaults to http://localhost:8006.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8006", "type": "string" },
+    { "key": "record_id_stage1", "value": "", "type": "string" },
+    { "key": "record_id_final", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "2. Run Pipeline (default AR aging feed)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/run",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "run"]
+        }
+      }
+    },
+    {
+      "name": "3. Upload Custom AR Aging CSV",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "ar_aging_file", "type": "file", "src": [], "description": "AR aging feed CSV" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/upload?use_llm_narration=false",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "upload"],
+          "query": [{ "key": "use_llm_narration", "value": "false" }]
+        },
+        "description": "Attach app/data/ar_aging_raw.csv (or your own with the same columns) via 'Select Files'."
+      }
+    },
+    {
+      "name": "4. List All Accounts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const accounts = pm.response.json();",
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('40 accounts returned', () => pm.expect(accounts.length).to.eql(40));",
+              "const stage1 = accounts.find(a => a.dunning_stage === 'Stage 1 - Friendly Reminder');",
+              "const final = accounts.find(a => a.escalation_flag === true);",
+              "if (stage1) pm.collectionVariables.set('record_id_stage1', stage1.record_id);",
+              "if (final) pm.collectionVariables.set('record_id_final', final.record_id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts"]
+        }
+      },
+      "description": "Run this once after step 2 -- its test script captures a Stage-1 record_id and a Final-Escalation record_id into collection variables for the requests below."
+    },
+    {
+      "name": "5. List Accounts - filter by dunning_stage",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts?dunning_stage=Final Escalation",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts"],
+          "query": [{ "key": "dunning_stage", "value": "Final Escalation" }]
+        }
+      }
+    },
+    {
+      "name": "6. List Accounts - filter by escalation_flag",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts?escalation_flag=true",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts"],
+          "query": [{ "key": "escalation_flag", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "7. Get Account by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/{{record_id_stage1}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "{{record_id_stage1}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Get Unknown Account (404 demo)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/DUN-DOES-NOT-EXIST",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "DUN-DOES-NOT-EXIST"]
+        }
+      }
+    },
+    {
+      "name": "9. Log Communication (valid at any stage)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"Phone\",\n  \"logged_by\": \"D. Osei\",\n  \"note\": \"Called customer, left voicemail.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/{{record_id_stage1}}/log-communication",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "{{record_id_stage1}}", "log-communication"]
+        }
+      }
+    },
+    {
+      "name": "10. Resolve Final Escalation - Write Off",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"Write Off\",\n  \"resolver\": \"R. Patel (Finance)\",\n  \"note\": \"Customer unresponsive after 4 months, writing off.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/{{record_id_final}}/resolve",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "{{record_id_final}}", "resolve"]
+        }
+      },
+      "description": "Only valid when dunning_stage is 'Final Escalation'."
+    },
+    {
+      "name": "11. Resolve Wrong State (409 demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"decision\": \"Write Off\",\n  \"resolver\": \"Test\"\n}" },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/{{record_id_stage1}}/resolve",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "{{record_id_stage1}}", "resolve"]
+        }
+      },
+      "description": "Demonstrates the state guard: only Final Escalation accounts are resolution-actionable."
+    },
+    {
+      "name": "12. Resolve Missing Resolver Field (422 demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"decision\": \"Write Off\"\n}" },
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/accounts/{{record_id_final}}/resolve",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "accounts", "{{record_id_final}}", "resolve"]
+        }
+      }
+    },
+    {
+      "name": "13. Audit Trail",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/meta/audit",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "meta", "audit"]
+        }
+      }
+    },
+    {
+      "name": "14. KPI Summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/meta/summary",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "meta", "summary"]
+        }
+      }
+    },
+    {
+      "name": "15. Export CSV",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "text/plain" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/collections/meta/export.csv",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "collections", "meta", "export.csv"]
+        }
+      }
+    }
+  ]
+}

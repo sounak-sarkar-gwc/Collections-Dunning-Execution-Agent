@@ -1,0 +1,41 @@
+record_id,customer_id,customer_name,industry,invoice_id,invoice_date,due_date,credit_terms,invoice_amount_usd,amount_paid_usd,previous_late_payments_12mo,ar_rep_assigned,account_manager
+DUN-60001,CUST-40014,Willowbrook School District,Education,INV-200031,2026-06-15,2026-07-15,Net 30,24666.58,0.0,4,Tom Baxter,J. Kowalski
+DUN-60002,CUST-40015,Tidewater Marine Logistics,Logistics,INV-200020,2026-07-11,2026-08-10,Net 30,7379.43,0.0,4,Priya Nair,K. Simmons
+DUN-60003,CUST-40005,Vertex Data Systems,Technology,INV-200011,2026-08-06,2026-09-05,Net 30,4744.29,0.0,0,Tom Baxter,L. Ferreira
+DUN-60004,CUST-40009,Fairmont Property Group,Real Estate,INV-200040,2026-03-19,2026-04-18,Net 30,9816.16,0.0,2,Tom Baxter,K. Simmons
+DUN-60005,CUST-40015,Tidewater Marine Logistics,Logistics,INV-200036,2026-05-18,2026-06-17,Net 30,7792.92,0.0,1,Priya Nair,J. Kowalski
+DUN-60006,CUST-40012,Pinegrove Real Estate Trust,Real Estate,INV-200028,2026-06-23,2026-07-23,Net 30,3840.08,0.0,1,Priya Nair,L. Ferreira
+DUN-60007,CUST-40010,Horizon Biotech Labs,Healthcare,INV-200023,2026-07-06,2026-08-05,Net 30,14119.31,0.0,1,A. Grant,J. Kowalski
+DUN-60008,CUST-40012,Pinegrove Real Estate Trust,Real Estate,INV-200014,2026-07-19,2026-08-18,Net 30,7606.63,0.0,1,D. Osei,L. Ferreira
+DUN-60009,CUST-40005,Vertex Data Systems,Technology,INV-200035,2026-05-23,2026-06-22,Net 30,5530.7,0.0,2,Fiona Clarke,J. Kowalski
+DUN-60010,CUST-40002,Sterling Capital Advisors,Finance,INV-200007,2026-06-22,2026-07-22,Net 30,8402.21,8402.21,0,Priya Nair,L. Ferreira
+DUN-60011,CUST-40020,Harborview Legal Partners,Legal,INV-200034,2026-05-28,2026-06-27,Net 30,19832.69,0.0,0,D. Osei,M. Osei
+DUN-60012,CUST-40009,Fairmont Property Group,Real Estate,INV-200017,2026-07-14,2026-08-13,Net 30,4867.85,0.0,3,Fiona Clarke,J. Kowalski
+DUN-60013,CUST-40007,Silverline IT Group,Technology,INV-200039,2026-04-18,2026-05-18,Net 30,8087.21,0.0,4,Fiona Clarke,M. Osei
+DUN-60014,CUST-40019,Cascade Freight Systems,Logistics,INV-200001,2026-07-27,2026-08-26,Net 30,23084.76,23084.76,4,Tom Baxter,J. Kowalski
+DUN-60015,CUST-40017,Falcon Point Energy,Energy,INV-200026,2026-06-28,2026-07-28,Net 30,7223.3,0.0,1,D. Osei,J. Kowalski
+DUN-60016,CUST-40007,Silverline IT Group,Technology,INV-200030,2026-06-17,2026-07-17,Net 30,9524.08,0.0,0,A. Grant,M. Osei
+DUN-60017,CUST-40001,Meridian Manufacturing Co.,Manufacturing,INV-200015,2026-07-16,2026-08-15,Net 30,16269.91,0.0,1,D. Osei,K. Simmons
+DUN-60018,CUST-40019,Cascade Freight Systems,Logistics,INV-200010,2026-08-16,2026-09-15,Net 30,14308.34,0.0,0,A. Grant,L. Ferreira
+DUN-60019,CUST-40013,Ironclad Manufacturing,Manufacturing,INV-200024,2026-07-03,2026-08-02,Net 30,21750.73,0.0,1,Fiona Clarke,K. Simmons
+DUN-60020,CUST-40008,Lumina Healthcare Systems,Healthcare,INV-200022,2026-07-07,2026-08-06,Net 30,18422.74,0.0,1,Priya Nair,J. Kowalski
+DUN-60021,CUST-40010,Horizon Biotech Labs,Healthcare,INV-200005,2026-07-09,2026-08-08,Net 30,17424.02,17424.02,0,Fiona Clarke,J. Kowalski
+DUN-60022,CUST-40013,Ironclad Manufacturing,Manufacturing,INV-200032,2026-06-09,2026-07-09,Net 30,14930.81,0.0,2,Fiona Clarke,L. Ferreira
+DUN-60023,CUST-40007,Silverline IT Group,Technology,INV-200004,2026-07-14,2026-08-13,Net 30,3305.39,3305.39,1,A. Grant,J. Kowalski
+DUN-60024,CUST-40012,Pinegrove Real Estate Trust,Real Estate,INV-200013,2026-07-24,2026-08-23,Net 30,25677.5,0.0,0,Fiona Clarke,M. Osei
+DUN-60025,CUST-40011,Cobblestone Law Group,Legal,INV-200008,2026-06-07,2026-07-07,Net 30,9051.71,9051.71,2,Priya Nair,J. Kowalski
+DUN-60026,CUST-40012,Pinegrove Real Estate Trust,Real Estate,INV-200033,2026-06-03,2026-07-03,Net 30,12139.95,0.0,2,A. Grant,L. Ferreira
+DUN-60027,CUST-40005,Vertex Data Systems,Technology,INV-200018,2026-07-13,2026-08-12,Net 30,15310.41,0.0,0,D. Osei,M. Osei
+DUN-60028,CUST-40008,Lumina Healthcare Systems,Healthcare,INV-200012,2026-07-31,2026-08-30,Net 30,8663.64,0.0,2,Priya Nair,K. Simmons
+DUN-60029,CUST-40018,Crestpoint Retail Holdings,Retail,INV-200006,2026-07-02,2026-08-01,Net 30,3695.48,3695.48,3,A. Grant,J. Kowalski
+DUN-60030,CUST-40012,Pinegrove Real Estate Trust,Real Estate,INV-200003,2026-07-17,2026-08-16,Net 30,25828.83,25828.83,4,Tom Baxter,L. Ferreira
+DUN-60031,CUST-40016,Oakridge Municipal Services,Government,INV-200038,2026-05-03,2026-06-02,Net 30,8878.71,0.0,4,D. Osei,M. Osei
+DUN-60032,CUST-40017,Falcon Point Energy,Energy,INV-200021,2026-07-09,2026-08-08,Net 30,15959.76,0.0,3,A. Grant,J. Kowalski
+DUN-60033,CUST-40011,Cobblestone Law Group,Legal,INV-200016,2026-07-15,2026-08-14,Net 30,14290.29,0.0,0,Priya Nair,L. Ferreira
+DUN-60034,CUST-40008,Lumina Healthcare Systems,Healthcare,INV-200009,2026-08-31,2026-09-30,Net 30,3568.52,0.0,2,Priya Nair,K. Simmons
+DUN-60035,CUST-40003,Northwind MSP Solutions,Technology,INV-200025,2026-07-01,2026-07-31,Net 30,3470.22,0.0,4,Priya Nair,L. Ferreira
+DUN-60036,CUST-40001,Meridian Manufacturing Co.,Manufacturing,INV-200027,2026-06-25,2026-07-25,Net 30,3658.8,0.0,3,A. Grant,K. Simmons
+DUN-60037,CUST-40014,Willowbrook School District,Education,INV-200029,2026-06-20,2026-07-20,Net 30,3401.69,0.0,4,Tom Baxter,L. Ferreira
+DUN-60038,CUST-40019,Cascade Freight Systems,Logistics,INV-200037,2026-05-13,2026-06-12,Net 30,4845.54,0.0,3,D. Osei,M. Osei
+DUN-60039,CUST-40001,Meridian Manufacturing Co.,Manufacturing,INV-200002,2026-07-22,2026-08-21,Net 30,16280.89,16280.89,4,Tom Baxter,M. Osei
+DUN-60040,CUST-40005,Vertex Data Systems,Technology,INV-200019,2026-07-12,2026-08-11,Net 30,16709.75,0.0,1,Priya Nair,J. Kowalski
